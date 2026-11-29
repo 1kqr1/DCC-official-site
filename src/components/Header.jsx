@@ -8,8 +8,10 @@ import './Header.css';
 
 const navigation = [
     { to: '/#about', label: `[${siteNumber('about')}] ABOUT` },
+    { to: '/#ecosystem', label: `[${siteNumber('ecosystem')}] ECOSYSTEM` },
     { to: '/#schedule', label: `[${siteNumber('schedule')}] SCHEDULE` },
     { to: '/#projects', label: `[${siteNumber('projects')}] PROJECTS` },
+    { to: '/#history', label: `[${siteNumber('history')}] HISTORY` },
     ...(SHOW_HOME_MEMBERS ? [{ to: '/#members', label: `[${siteNumber('members')}] MEMBERS` }] : []),
     { to: '/#news', label: `[${siteNumber('news')}] NEWS` },
     { to: '/#join', label: `[${siteNumber('join')}] JOIN` },

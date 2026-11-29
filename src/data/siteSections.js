@@ -5,8 +5,10 @@ import { SHOW_HOME_MEMBERS } from '../config';
 export const homeSections = [
     { id: 'hero', file: 'index.html', type: 'html' },
     { id: 'about', file: 'about.md', type: 'markdown' },
+    { id: 'ecosystem', file: 'ecosystem.json', type: 'json' },
     { id: 'schedule', file: 'schedule.ics', type: 'calendar' },
     { id: 'projects', file: 'projects/', type: 'folder' },
+    { id: 'history', file: 'CHANGELOG.md', type: 'markdown' },
     ...(SHOW_HOME_MEMBERS ? [{ id: 'members', file: 'members.json', type: 'json' }] : []),
     { id: 'news', file: 'news.log', type: 'log' },
     { id: 'room', file: 'workspace/', type: 'folder' },
