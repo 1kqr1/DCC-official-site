@@ -51,3 +51,10 @@ Cloudflare Pagesでは固定ページを静的HTMLで配信し、記事・プロ
 - 表示：`src/components/Schedule.jsx`
 - 購読用：ポータルの `/calendar.ics`（APIの `icsUrl` / `googleUrl` からリンク）
 - ローカル開発：Viteのサンプル予定（`server/calendar/`）を表示します。本番データで確かめたいときは `VITE_EVENTS_API_URL` にポータルのURLを入れてください
+
+## 活動履歴・DCC ecosystem
+
+トップの「DCCのあゆみ」（`#history`）と「部活ではなく、コミュニティです。」（`#ecosystem`）は、部員ポータルの「HP編集」で役員が編集します（`src/data/site-content.json` の `home.history` / `home.ecosystem` が初期値）。
+
+- 活動履歴に載せるのは、発表・学外連携・イベントなどの**公式な活動**だけです。日付は `2026-07-31` / `2026-07` / `2026` のどれでもよく、表示は `src/lib/history.js` が新しい順・年ごとに並べ替えます。
+- 部員数などの数字は、変わったらHP編集で更新してください。

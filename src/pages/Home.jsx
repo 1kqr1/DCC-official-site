@@ -10,11 +10,13 @@ import { RichText, SmartLink } from '../components/RichText';
 import { homeSections, siteNumber } from '../data/siteSections';
 import { fetchMembers } from '../members/api';
 import { useSeo } from '../seo';
+import { formatHistoryDate, groupHistory } from '../lib/history';
 import './Home.css';
 import './Community.css';
 
 const home = siteContent.home;
-const { hero, about, projects, news, room, join } = home;
+const { hero, about, ecosystem, projects, history, news, room, join } = home;
+const historyGroups = groupHistory(history.items);
 const roomImage = imageSrc(room.image);
 
 const sectionFileById = Object.fromEntries(homeSections.map((section) => [section.id, section]));
@@ -175,6 +177,50 @@ const Home = () => {
                         </div>
                     </section>
 
+                    <section id="ecosystem" className="editor-section editor-news editor-ecosystem" aria-labelledby="ecosystem-title">
+                        <EditorFileBar section="ecosystem" />
+                        <div className="editor-section__intro" data-reveal>
+                            <div>
+                                <p className="editor-section__label">{siteNumber('ecosystem')} / DCC ECOSYSTEM</p>
+                                <h2 id="ecosystem-title"><RichText text={ecosystem.heading} /></h2>
+                            </div>
+                            <p><RichText text={ecosystem.lead} /></p>
+                        </div>
+
+                        {ecosystem.stats.length > 0 && <dl className="ecosystem-stats" data-reveal>
+                            {ecosystem.stats.map((stat, i) => (
+                                <div key={i}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>
+                            ))}
+                        </dl>}
+
+                        <ol className="ecosystem-pillars" data-reveal>
+                            {ecosystem.pillars.map((pillar, i) => (
+                                <li key={i}>
+                                    <p className="ecosystem-pillars__role">{pillar.role}</p>
+                                    <h3>{pillar.name}</h3>
+                                    <p>{pillar.desc}</p>
+                                </li>
+                            ))}
+                        </ol>
+
+                        {ecosystem.principles.length > 0 && <ul className="ecosystem-principles" data-reveal>
+                            {ecosystem.principles.map((text, i) => <li key={i}><span>{String(i + 1).padStart(2, '0')}</span>{text}</li>)}
+                        </ul>}
+
+                        {ecosystem.benefits.length > 0 && <div className="ecosystem-benefits" data-reveal>
+                            <h3>{ecosystem.benefitsHeading}</h3>
+                            <ul>
+                                {ecosystem.benefits.map((item, i) => (
+                                    <li key={i}>
+                                        <code><span className="tok-var">dcc</span>.<span className="tok-func">{item.fn || 'join'}</span>()</code>
+                                        <h4>{item.linkUrl ? <SmartLink href={item.linkUrl}>{item.title} <span aria-hidden="true">{item.linkUrl.startsWith('/') ? '→' : '↗'}</span></SmartLink> : item.title}</h4>
+                                        <p>{item.desc}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>}
+                    </section>
+
                     <section id="schedule" className="editor-section editor-news" aria-labelledby="schedule-title">
                         <EditorFileBar section="schedule" />
                         <div className="editor-section__intro" data-reveal>
@@ -201,6 +247,38 @@ const Home = () => {
                             {projects.articleUrl && <SmartLink href={projects.articleUrl} className="editor-text-link">{projects.articleLabel} →</SmartLink>}
                         </div>
                         <Link to="/blog" className="editor-text-link">{projects.blogLinkLabel} <span aria-hidden="true">→</span></Link>
+                    </section>
+
+                    <section id="history" className="editor-section editor-news editor-history" aria-labelledby="history-title">
+                        <EditorFileBar section="history" />
+                        <div className="editor-section__intro" data-reveal>
+                            <div>
+                                <p className="editor-section__label">{siteNumber('history')} / CHANGELOG</p>
+                                <h2 id="history-title"><RichText text={history.heading} /></h2>
+                            </div>
+                            <p><RichText text={history.lead} /></p>
+                        </div>
+
+                        {historyGroups.length === 0 && <p className="editor-state">// まだ記録がありません。</p>}
+                        <div className="history-log" data-reveal>
+                            {historyGroups.map((group) => (
+                                <section className="history-log__year" key={group.year} aria-label={`${group.year}年`}>
+                                    <h3>## {group.year}</h3>
+                                    <ol>
+                                        {group.items.map((item, i) => (
+                                            <li key={`${item.date}-${i}`}>
+                                                <time dateTime={item.date}>{formatHistoryDate(item.date)}</time>
+                                                <div>
+                                                    {item.category && <span className="history-log__tag">{item.category}</span>}
+                                                    <h4>{item.linkUrl ? <SmartLink href={item.linkUrl}>{item.title} <span aria-hidden="true">{item.linkUrl.startsWith('/') ? '→' : '↗'}</span></SmartLink> : item.title}</h4>
+                                                    {item.desc && <p><RichText text={item.desc} /></p>}
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </section>
+                            ))}
+                        </div>
                     </section>
 
                     {SHOW_HOME_MEMBERS && <section id="members" className="editor-section editor-members" aria-labelledby="members-title">

@@ -43,6 +43,31 @@
         { "image": "asset:20260428_144619.jpg", "alt": "DCCの定例会", "label": "MEETING" }
       ]
     },
+    "ecosystem": {
+      "heading": "部活ではなく、\n*コミュニティ*です。",
+      "lead": "DCCは、Discord・DCC Hub・部室の3つでできています。入部届も部費もなく、来たいときに来て、つくりたいものをつくる場所です。",
+      "stats": [
+        { "value": "3年目", "label": "活動" },
+        { "value": "48名", "label": "部員" },
+        { "value": "42", "label": "前期に集まった作品" }
+      ],
+      "pillars": [
+        { "name": "Discord", "role": "拠点", "desc": "質問・雑談・告知・作品の共有。オンラインでいつでもつながれる、DCCの本拠地です。" },
+        { "name": "DCC Hub", "role": "基盤", "desc": "部員がつくった、部員のための活動基盤。AI・Git・Wiki・XPがひとつにまとまっています。" },
+        { "name": "部室", "role": "現場", "desc": "ゲーミングPC・VR・3Dプリンター。思いついたら、その場で手を動かせます。" }
+      ],
+      "principles": ["誰でも自由に出入りできる", "活動はDiscordベース", "自由な活動スタイル", "義務は最低限"],
+      "benefitsHeading": "入ると使えるもの",
+      "benefits": [
+        { "fn": "ai", "title": "DCC AI", "desc": "部員専用のAIエージェント。調べもの、コードの相談、アイデア出しに。", "linkUrl": "https://app.shu-dcc.net/ai" },
+        { "fn": "api", "title": "AI API", "desc": "自分のアプリから自由に呼べるAI APIと、部内ライブラリ。", "linkUrl": "" },
+        { "fn": "deploy", "title": "Git からデプロイ", "desc": "DCC Git にコードを置けば、そのままWebに公開できます。", "linkUrl": "https://app.shu-dcc.net/git#/" },
+        { "fn": "wiki", "title": "Wiki", "desc": "部員みんなで書くナレッジ。先輩のノウハウもここに残ります。", "linkUrl": "" },
+        { "fn": "xp", "title": "XP・Coin", "desc": "活動が自動で点数とCoinになります。スキルツリーやランクも。", "linkUrl": "" },
+        { "fn": "showcase", "title": "成果物発表会", "desc": "半年に一度、作品をサイトに投稿・投票し、対面で発表・表彰します。", "linkUrl": "/blog/2026-07-31-summer-showcase" },
+        { "fn": "connect", "title": "学外・他学科とのつながり", "desc": "看護学科とのメタバース制作や、地域企業での職業体験など、教室の外で試す機会があります。", "linkUrl": "" }
+      ]
+    },
     "schedule": {
       "heading": "これからの\n活動予定",
       "lead": "部室やDiscordでの活動予定です。見学したい方も、気軽にのぞいてみてください。",
@@ -59,6 +84,16 @@
       "articleLabel": "成果物発表会の記事を読む",
       "articleUrl": "/blog/2026-07-31-summer-showcase",
       "blogLinkLabel": "活動ブログをすべて見る"
+    },
+    "history": {
+      "heading": "DCCの\nあゆみ",
+      "lead": "発表・学外との連携・イベントなど、DCCの公式な活動の記録です。新しい順に並んでいます。",
+      "items": [
+        { "date": "2026-07-31", "category": "発表会", "title": "前期 成果物発表会", "desc": "前期に集まった42作品をサイトに投稿・投票し、対面で発表・表彰しました。西京銀行DX推進室の方にも見学いただきました。", "linkUrl": "/blog/2026-07-31-summer-showcase" },
+        { "date": "2026-04-28", "category": "新歓", "title": "初めての新歓ミーティング", "desc": "たくさんの新入生が参加し、コミュニティとして最初のミーティングを行いました。", "linkUrl": "/blog/2026-04-28-first-meeting" },
+        { "date": "2026-04", "category": "運営", "title": "クラブからコミュニティへ", "desc": "誰でも自由に出入りできる、Discordベースのコミュニティに生まれ変わりました。", "linkUrl": "" },
+        { "date": "2024", "category": "産学連携", "title": "トヨタカローラ山口との交流がスタート", "desc": "レース見学やレースデータ分析の体験を通じて、現場から学ぶ機会をいただいています。", "linkUrl": "" }
+      ]
     },
     "members": {
       "heading": "人の好奇心が、\nDCCのエンジン。"
